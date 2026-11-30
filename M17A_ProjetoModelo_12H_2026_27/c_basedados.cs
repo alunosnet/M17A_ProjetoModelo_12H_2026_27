@@ -34,6 +34,13 @@ namespace M17A_ProjetoModelo_12H_2026_27
                 //criar a bd
                 CriarBD();
             }
+            else
+            {
+                //Ligação ao servidor
+                ligacaoBD = new SqlConnection(strligacao);
+                ligacaoBD.Open();
+                ligacaoBD.ChangeDatabase(this.NomeBD);
+            }
         }
 
         private void CriarBD()
@@ -84,6 +91,19 @@ namespace M17A_ProjetoModelo_12H_2026_27
             comando.Dispose();
             //criar leitores
             //criar empréstimos
+        }
+        /// <summary>
+        /// Executar comando sql (INSERT/CREATE/UPDATE/DELETE)
+        /// </summary>
+        /// <param name="sql">Instrução sql a executar</param>
+        /// <param name="parametros">Opcional, lista dos parâmetros do comando sql</param>
+        public void executaSQL(string sql,List<SqlParameter> parametros=null)
+        {
+            SqlCommand comando = new SqlCommand(sql,ligacaoBD);
+            if (parametros != null)
+                comando.Parameters.AddRange(parametros.ToArray());
+            comando.ExecuteNonQuery();
+            comando.Dispose();
         }
     }
 }

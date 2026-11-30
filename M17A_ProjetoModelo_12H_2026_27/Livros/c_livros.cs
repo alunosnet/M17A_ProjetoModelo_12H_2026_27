@@ -44,7 +44,9 @@ namespace M17A_ProjetoModelo_12H_2026_27.Livros
         public string validar()
         {
             string erros = "";
-
+            //ISBN
+            if (isbn == "")
+                erros += "ISBN é obrigatório.";
             return erros;
         }
 
@@ -121,6 +123,8 @@ namespace M17A_ProjetoModelo_12H_2026_27.Livros
                     Value = this.estado         //valor a inserir
                 }
 );
+            //executar comando insert
+            bd.executaSQL(sql, parametros);
         }
 
         public override string ToString()
