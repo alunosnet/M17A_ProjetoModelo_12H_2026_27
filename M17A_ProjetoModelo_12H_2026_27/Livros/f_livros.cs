@@ -17,7 +17,16 @@ namespace M17A_ProjetoModelo_12H_2026_27.Livros
         {
             InitializeComponent();
             this.bd = bd;
+            //preencher a grid
+            AtualizarGrid();
         }
+
+        private void AtualizarGrid()
+        {
+            c_livros l = new c_livros(bd);
+            dgv_livros.DataSource = l.listar();
+        }
+
         /// <summary>
         /// Botão para adicionar um livro novo à base de dados
         /// </summary>
@@ -46,7 +55,18 @@ namespace M17A_ProjetoModelo_12H_2026_27.Livros
             //inserir o registo na base dados
             novo.adicionar();
             //feedback ao utilizador (sucesso/erro)
-           
+            AtualizarGrid();
+            LimparForm();
+        }
+
+        private void LimparForm()
+        {
+            txt_autor.Clear();
+            txt_estado.Clear();
+            txt_isbn.Clear();
+            txt_titulo.Clear();
+            cmb_tipo.SelectedIndex = 0;
+            dtp_data_entrada.Value = DateTime.Now;
         }
     }
 }

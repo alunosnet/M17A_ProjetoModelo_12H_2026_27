@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
@@ -47,6 +48,14 @@ namespace M17A_ProjetoModelo_12H_2026_27.Livros
             //ISBN
             if (isbn == "")
                 erros += "ISBN é obrigatório.";
+            if (titulo == "")
+                erros += "O titulo do livro é obrigatório.";
+            if (autor == "" || autor.Length < 3)
+                erros += "O autor é obrigatório e deve ter pelo menos 3 letras.";
+            if (data_entrada.Date > DateTime.Now.Date)
+                erros += "A data de entrada não pode ser superior à data atual.";
+            if (estado == "")
+                estado = "Bom estado";
             return erros;
         }
 
@@ -56,9 +65,10 @@ namespace M17A_ProjetoModelo_12H_2026_27.Livros
             throw new NotImplementedException();
         }
 
-        public void listar()
+        public DataTable listar()
         {
-            throw new NotImplementedException();
+            DataTable dados = bd.consultaSQL("SELECT * FROM Livros");
+            return dados;
         }
         public void adicionar() 
         {

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -14,7 +15,7 @@ namespace M17A_ProjetoModelo_12H_2026_27
         void adicionar();
         void apagar();
         void atualizar();
-        void listar();
+        DataTable listar();
 
     }
 }

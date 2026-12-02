@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
@@ -104,6 +105,24 @@ namespace M17A_ProjetoModelo_12H_2026_27
                 comando.Parameters.AddRange(parametros.ToArray());
             comando.ExecuteNonQuery();
             comando.Dispose();
+        }
+        /// <summary>
+        /// Função que executa uma consulta e devolve os dados
+        /// </summary>
+        /// <param name="sql">Comando SELECT</param>
+        /// <param name="parametros">Parâmetros do comando SQL</param>
+        /// <returns>Dados da base de dados</returns>
+        public DataTable consultaSQL(string sql, List<SqlParameter> parametros = null)
+        {
+            SqlCommand comando = new SqlCommand(sql, ligacaoBD);
+            if (parametros != null)
+                comando.Parameters.AddRange(parametros.ToArray());
+            SqlDataReader registos = comando.ExecuteReader();
+            DataTable dados = new DataTable();
+            dados.Load(registos);
+            registos.Close();
+            comando.Dispose();
+            return dados;
         }
     }
 }
