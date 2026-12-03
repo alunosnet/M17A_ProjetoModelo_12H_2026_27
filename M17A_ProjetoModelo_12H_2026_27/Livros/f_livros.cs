@@ -68,5 +68,65 @@ namespace M17A_ProjetoModelo_12H_2026_27.Livros
             cmb_tipo.SelectedIndex = 0;
             dtp_data_entrada.Value = DateTime.Now;
         }
+        //Menu de contexto -> Editar
+        private void editarToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            editar();
+        }
+        //Menu de contexto -> Apagar
+        private void apagarToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            apagar();
+        }
+        //Botão apagar
+        private void btn_apagar_Click(object sender, EventArgs e)
+        {
+            apagar();
+        }
+        //Função para remover o livro selecionado na grid
+        private void apagar()
+        {
+            if (dgv_livros.SelectedRows.Count==0)
+            {
+                MessageBox.Show("Tem de selecionar um livro para o apagar.");
+                return;
+            }
+            //id -> recolher da grid
+            int id = int.Parse(dgv_livros.SelectedRows[0].Cells[0].Value.ToString());
+            //Confirmar que o utilizador quer apagar
+            if (MessageBox.Show("Tem a certeza que pretende remover o livro com o id " + id,
+                "Confirmação", MessageBoxButtons.YesNo) == DialogResult.No)
+                return;
+            //Apagar
+            c_livros apagar = new c_livros(bd);
+            apagar.id = id;
+            apagar.apagar();
+            //Atualizar a grid
+            AtualizarGrid();
+        }
+        //botão editar
+        private void btn_editar_Click(object sender, EventArgs e)
+        {
+            editar();
+        }
+        private void editar()
+        {
+            if (dgv_livros.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Tem de selecionar um livro para o apagar.");
+                return;
+            }
+            //id -> recolher da grid
+            int id = int.Parse(dgv_livros.SelectedRows[0].Cells[0].Value.ToString());
+            mostrar_dados(id);
+        }
+        private void mostrar_dados(int id)
+        {
+
+        }
+        private void guardar_dados()
+        {
+
+        }
     }
 }

@@ -144,7 +144,14 @@ namespace M17A_ProjetoModelo_12H_2026_27.Livros
 
         public void apagar()
         {
-            throw new NotImplementedException();
+            string sql = "DELETE FROM Livros WHERE id="+id;
+            bd.executaSQL(sql);
+        }
+        public void Listar(int id)
+        {
+            string sql = "SELECT * FROM Livros WHERE id=" + id;
+            DataTable dados= bd.consultaSQL(sql);
+            //TODO: preencher o objeto com os dados da consulta
         }
     }
 }
