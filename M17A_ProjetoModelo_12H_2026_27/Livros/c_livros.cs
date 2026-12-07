@@ -147,11 +147,20 @@ namespace M17A_ProjetoModelo_12H_2026_27.Livros
             string sql = "DELETE FROM Livros WHERE id="+id;
             bd.executaSQL(sql);
         }
-        public void Listar(int id)
+        public void listar(int id)
         {
             string sql = "SELECT * FROM Livros WHERE id=" + id;
             DataTable dados= bd.consultaSQL(sql);
-            //TODO: preencher o objeto com os dados da consulta
+            if (dados.Rows.Count == 0)
+                return;
+            this.id = id;
+            this.isbn = dados.Rows[0][1].ToString();
+            this.titulo = dados.Rows[0][2].ToString();
+            this.autor = dados.Rows[0][3].ToString();
+            this.tipo = dados.Rows[0][4].ToString();
+            this.data_entrada = DateTime.Parse(dados.Rows[0][5].ToString());
+            this.estado = dados.Rows[0][6].ToString();
+            this.disponivel = bool.Parse(dados.Rows[0][7].ToString());
         }
     }
 }

@@ -168,20 +168,22 @@
             // 
             // button1
             // 
+            this.button1.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.button1.Location = new System.Drawing.Point(43, 331);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(139, 83);
             this.button1.TabIndex = 18;
-            this.button1.Text = "button1";
+            this.button1.Text = "Guardar";
             this.button1.UseVisualStyleBackColor = true;
             // 
             // button2
             // 
+            this.button2.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.button2.Location = new System.Drawing.Point(259, 331);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(139, 83);
             this.button2.TabIndex = 19;
-            this.button2.Text = "button2";
+            this.button2.Text = "Cancelar";
             this.button2.UseVisualStyleBackColor = true;
             // 
             // f_editar_livro
@@ -213,20 +215,20 @@
 
         #endregion
 
-        private System.Windows.Forms.CheckBox ckb_disponivel;
-        private System.Windows.Forms.DateTimePicker dtp_data_entrada;
-        private System.Windows.Forms.ComboBox cmb_tipo;
-        private System.Windows.Forms.TextBox txt_estado;
-        private System.Windows.Forms.TextBox txt_autor;
+        public System.Windows.Forms.CheckBox ckb_disponivel;
+        public System.Windows.Forms.DateTimePicker dtp_data_entrada;
+        public System.Windows.Forms.ComboBox cmb_tipo;
+        public System.Windows.Forms.TextBox txt_estado;
+        public System.Windows.Forms.TextBox txt_autor;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.TextBox txt_titulo;
+        public System.Windows.Forms.TextBox txt_titulo;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.TextBox txt_isbn;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button button2;
+        public System.Windows.Forms.TextBox txt_isbn;
     }
 }

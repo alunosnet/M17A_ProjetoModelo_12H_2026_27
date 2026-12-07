@@ -113,7 +113,7 @@ namespace M17A_ProjetoModelo_12H_2026_27.Livros
         {
             if (dgv_livros.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Tem de selecionar um livro para o apagar.");
+                MessageBox.Show("Tem de selecionar um livro para o editar.");
                 return;
             }
             //id -> recolher da grid
@@ -122,6 +122,19 @@ namespace M17A_ProjetoModelo_12H_2026_27.Livros
         }
         private void mostrar_dados(int id)
         {
+            c_livros livro_editar= new c_livros(bd);
+            livro_editar.listar(id);
+            f_editar_livro f_editar = new f_editar_livro();
+
+            f_editar.txt_isbn.Text = livro_editar.isbn;
+            f_editar.txt_autor.Text = livro_editar.autor;
+            f_editar.txt_titulo.Text = livro_editar.titulo;
+            f_editar.txt_estado.Text = livro_editar.estado;
+            f_editar.dtp_data_entrada.Value = livro_editar.data_entrada;
+            f_editar.ckb_disponivel.Checked = livro_editar.disponivel;
+            f_editar.cmb_tipo.Text = livro_editar.tipo;
+
+            f_editar.ShowDialog();  //abre o formulário como MODAL
 
         }
         private void guardar_dados()
