@@ -4,12 +4,14 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Net.Mail;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace M17A_ProjetoModelo_12H_2026_27.Livros
 {
+    //TODO: capa dos livros
     public partial class f_livros : Form
     {
         c_basedados bd;
@@ -19,6 +21,7 @@ namespace M17A_ProjetoModelo_12H_2026_27.Livros
             this.bd = bd;
             //preencher a grid
             AtualizarGrid();
+            cmb_campo.SelectedIndex = 0;    //escolhe o primeiro valor da combo
         }
 
         private void AtualizarGrid()
@@ -120,6 +123,7 @@ namespace M17A_ProjetoModelo_12H_2026_27.Livros
             int id = int.Parse(dgv_livros.SelectedRows[0].Cells[0].Value.ToString());
             mostrar_dados(id);
         }
+        //A partir do id do livro, recolhe da bd os dados e mostra no formulário editar
         private void mostrar_dados(int id)
         {
             c_livros livro_editar= new c_livros(bd);
@@ -134,10 +138,39 @@ namespace M17A_ProjetoModelo_12H_2026_27.Livros
             f_editar.ckb_disponivel.Checked = livro_editar.disponivel;
             f_editar.cmb_tipo.Text = livro_editar.tipo;
 
-            f_editar.ShowDialog();  //abre o formulário como MODAL
-
+            if (f_editar.ShowDialog() == DialogResult.OK)  //abre o formulário como MODAL
+                guardar_dados(f_editar,id);
         }
-        private void guardar_dados()
+        private void guardar_dados(f_editar_livro f,int id)
+        {
+            c_livros livro = new c_livros(bd);
+            livro.id = id;
+            livro.isbn = f.txt_isbn.Text;
+            livro.titulo=f.txt_titulo.Text;
+            livro.autor= f.txt_autor.Text;
+            livro.data_entrada = f.dtp_data_entrada.Value;
+            livro.disponivel = f.ckb_disponivel.Checked;
+            livro.estado=f.txt_estado.Text;
+            livro.tipo = cmb_tipo.Text;
+            livro.atualizar();
+            AtualizarGrid();
+        }
+
+        private void btn_pesquisar_Click(object sender, EventArgs e)
+        {
+            //pesquisar livro com base no campo indicado e o texto inserido
+            if (cmb_campo.SelectedIndex == -1)
+            {
+                MessageBox.Show("Deve selecionar o campo da pesquisa");
+                return;
+            }
+            string campo = cmb_campo.Text;
+            string texto = txt_texto.Text;
+            //c_livros l = new c_livros(bd);
+            dgv_livros.DataSource = new c_livros(bd).Pesquisar(campo, texto);
+        }
+
+        private void f_livros_Load(object sender, EventArgs e)
         {
 
         }

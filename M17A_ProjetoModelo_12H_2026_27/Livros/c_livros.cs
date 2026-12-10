@@ -62,13 +62,99 @@ namespace M17A_ProjetoModelo_12H_2026_27.Livros
 
         public void atualizar()
         {
-            throw new NotImplementedException();
+            string sql = $@"UPDATE Livros SET ISBN=@ISBN,TITULO=@TITULO,AUTOR=@AUTOR,
+                        DATAENTRADA=@DATAENTRADA,TIPO=@TIPO,DISPONIVEL=@DISPONIVEL
+                        ,ESTADO=@ESTADO WHERE ID=@ID";
+
+            List<SqlParameter> parametros = new List<SqlParameter>();
+            parametros.Add(
+                new SqlParameter()
+                {
+                    ParameterName = "@ISBN",  //Nome do parâmetro
+                    SqlDbType = System.Data.SqlDbType.VarChar,  //tipo de dados na bd
+                    Value = this.isbn         //valor a inserir
+                }
+            );
+            parametros.Add(
+                new SqlParameter()
+                {
+                    ParameterName = "@TITULO",  //Nome do parâmetro
+                    SqlDbType = System.Data.SqlDbType.VarChar,  //tipo de dados na bd
+                    Value = this.titulo         //valor a inserir
+                }
+            );
+            parametros.Add(
+                new SqlParameter()
+                {
+                    ParameterName = "@AUTOR",  //Nome do parâmetro
+                    SqlDbType = System.Data.SqlDbType.VarChar,  //tipo de dados na bd
+                    Value = this.autor         //valor a inserir
+                }
+            );
+            parametros.Add(
+                new SqlParameter()
+                {
+                    ParameterName = "@DATAENTRADA",  //Nome do parâmetro
+                    SqlDbType = System.Data.SqlDbType.Date,  //tipo de dados na bd
+                    Value = this.data_entrada         //valor a inserir
+                }
+            );
+            parametros.Add(
+                new SqlParameter()
+                {
+                    ParameterName = "@TIPO",  //Nome do parâmetro
+                    SqlDbType = System.Data.SqlDbType.VarChar,  //tipo de dados na bd
+                    Value = this.tipo         //valor a inserir
+                }
+            );
+            parametros.Add(
+                    new SqlParameter()
+                    {
+                        ParameterName = "@DISPONIVEL",  //Nome do parâmetro
+                        SqlDbType = System.Data.SqlDbType.Bit,  //tipo de dados na bd
+                        Value = this.disponivel         //valor a inserir
+                    }
+                );
+            parametros.Add(
+                new SqlParameter()
+                {
+                    ParameterName = "@ESTADO",  //Nome do parâmetro
+                    SqlDbType = System.Data.SqlDbType.VarChar,  //tipo de dados na bd
+                    Value = this.estado         //valor a inserir
+                }
+               );
+            parametros.Add(
+                new SqlParameter()
+                {
+                    ParameterName = "@ID",  //Nome do parâmetro
+                    SqlDbType = System.Data.SqlDbType.Int,  //tipo de dados na bd
+                    Value = this.id         //valor a inserir
+                }
+               );
+            //executar comando insert
+            bd.executaSQL(sql, parametros);
         }
 
         public DataTable listar()
         {
             DataTable dados = bd.consultaSQL("SELECT * FROM Livros");
             return dados;
+        }
+        public DataTable Pesquisar(string campo,string texto)
+        {
+            //A variável campo vem da combo por isso é seguro concatenar
+            //A variável texto vem da textbox por isso NÃO é seguro concatenar
+            string sql = "SELECT * FROM Livros WHERE " + campo + " LIKE @texto";
+            List<SqlParameter> parametros = new List<SqlParameter>();
+            parametros.Add(
+                new SqlParameter()
+                {
+                    ParameterName="@texto",
+                    SqlDbType=SqlDbType.VarChar,
+                    Value="%"+texto+"%"
+                }
+             );
+            return bd.consultaSQL(sql, parametros);
         }
         public void adicionar() 
         {

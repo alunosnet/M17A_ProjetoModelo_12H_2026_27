@@ -50,6 +50,9 @@
             this.apagarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.btn_apagar = new System.Windows.Forms.Button();
             this.btn_editar = new System.Windows.Forms.Button();
+            this.txt_texto = new System.Windows.Forms.TextBox();
+            this.btn_pesquisar = new System.Windows.Forms.Button();
+            this.cmb_campo = new System.Windows.Forms.ComboBox();
             ((System.ComponentModel.ISupportInitialize)(this.dgv_livros)).BeginInit();
             this.contextMenuStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -182,7 +185,6 @@
             this.btn_adicionar.Size = new System.Drawing.Size(300, 34);
             this.btn_adicionar.TabIndex = 5;
             this.btn_adicionar.Text = "Adicionar";
-            this.toolTip1.SetToolTip(this.btn_adicionar, "Adiciona um livro novo à base de dados.");
             this.btn_adicionar.UseVisualStyleBackColor = true;
             this.btn_adicionar.Click += new System.EventHandler(this.btn_adicionar_Click);
             // 
@@ -192,12 +194,12 @@
             this.dgv_livros.AllowUserToDeleteRows = false;
             this.dgv_livros.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgv_livros.ContextMenuStrip = this.contextMenuStrip1;
-            this.dgv_livros.Location = new System.Drawing.Point(394, 41);
+            this.dgv_livros.Location = new System.Drawing.Point(394, 72);
             this.dgv_livros.Name = "dgv_livros";
             this.dgv_livros.ReadOnly = true;
             this.dgv_livros.RowHeadersVisible = false;
             this.dgv_livros.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgv_livros.Size = new System.Drawing.Size(587, 246);
+            this.dgv_livros.Size = new System.Drawing.Size(587, 233);
             this.dgv_livros.TabIndex = 6;
             // 
             // contextMenuStrip1
@@ -242,11 +244,46 @@
             this.btn_editar.UseVisualStyleBackColor = true;
             this.btn_editar.Click += new System.EventHandler(this.btn_editar_Click);
             // 
+            // txt_texto
+            // 
+            this.txt_texto.Location = new System.Drawing.Point(594, 38);
+            this.txt_texto.MaxLength = 40;
+            this.txt_texto.Name = "txt_texto";
+            this.txt_texto.Size = new System.Drawing.Size(315, 20);
+            this.txt_texto.TabIndex = 11;
+            // 
+            // btn_pesquisar
+            // 
+            this.btn_pesquisar.Location = new System.Drawing.Point(922, 37);
+            this.btn_pesquisar.Name = "btn_pesquisar";
+            this.btn_pesquisar.Size = new System.Drawing.Size(58, 20);
+            this.btn_pesquisar.TabIndex = 12;
+            this.btn_pesquisar.Text = "Pesquisar";
+            this.btn_pesquisar.UseVisualStyleBackColor = true;
+            this.btn_pesquisar.Click += new System.EventHandler(this.btn_pesquisar_Click);
+            // 
+            // cmb_campo
+            // 
+            this.cmb_campo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmb_campo.FormattingEnabled = true;
+            this.cmb_campo.Items.AddRange(new object[] {
+            "ISBN",
+            "Titulo",
+            "Autor",
+            "Tipo"});
+            this.cmb_campo.Location = new System.Drawing.Point(394, 37);
+            this.cmb_campo.Name = "cmb_campo";
+            this.cmb_campo.Size = new System.Drawing.Size(169, 21);
+            this.cmb_campo.TabIndex = 13;
+            // 
             // f_livros
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1038, 357);
+            this.Controls.Add(this.cmb_campo);
+            this.Controls.Add(this.btn_pesquisar);
+            this.Controls.Add(this.txt_texto);
             this.Controls.Add(this.btn_editar);
             this.Controls.Add(this.btn_apagar);
             this.Controls.Add(this.dgv_livros);
@@ -268,6 +305,7 @@
             this.MaximizeBox = false;
             this.Name = "f_livros";
             this.Text = "Livros";
+            this.Load += new System.EventHandler(this.f_livros_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgv_livros)).EndInit();
             this.contextMenuStrip1.ResumeLayout(false);
             this.ResumeLayout(false);
@@ -298,5 +336,8 @@
         private System.Windows.Forms.ToolStripMenuItem editarToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem apagarToolStripMenuItem;
         private System.Windows.Forms.Button btn_editar;
+        private System.Windows.Forms.TextBox txt_texto;
+        private System.Windows.Forms.Button btn_pesquisar;
+        private System.Windows.Forms.ComboBox cmb_campo;
     }
 }
