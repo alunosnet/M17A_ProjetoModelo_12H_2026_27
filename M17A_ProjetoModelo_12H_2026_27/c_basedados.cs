@@ -41,6 +41,7 @@ namespace M17A_ProjetoModelo_12H_2026_27
                 ligacaoBD = new SqlConnection(strligacao);
                 ligacaoBD.Open();
                 ligacaoBD.ChangeDatabase(this.NomeBD);
+                CriarTabelas();
             }
         }
 
@@ -91,6 +92,21 @@ namespace M17A_ProjetoModelo_12H_2026_27
             comando.ExecuteNonQuery();
             comando.Dispose();
             //criar leitores
+            sql = @"
+                IF (OBJECT_ID('Leitores') IS NULL)
+                BEGIN
+                    CREATE TABLE Leitores(
+                        id INT IDENTITY PRIMARY KEY,
+                        Nome VARCHAR(20) NOT NULL,
+                        email VARCHAR(30) NOT NULL,
+                        DataNascimento DATE DEFAULT (GETDATE()),
+                        Estado BIT DEFAULT (1)
+                    )
+                END
+            ";
+            comando = new SqlCommand(sql, ligacaoBD);
+            comando.ExecuteNonQuery();
+            comando.Dispose();
             //criar empréstimos
         }
         /// <summary>

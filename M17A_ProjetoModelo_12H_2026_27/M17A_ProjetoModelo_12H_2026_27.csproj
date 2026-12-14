@@ -57,6 +57,7 @@
     </Compile>
     <Compile Include="icrud.cs" />
     <Compile Include="Impressora.cs" />
+    <Compile Include="Leitores\c_leitor.cs" />
     <Compile Include="Livros\c_livros.cs" />
     <Compile Include="Livros\f_editar_livro.cs">
       <SubType>Form</SubType>
@@ -108,7 +109,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Emprestimos\" />
-    <Folder Include="Leitores\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
