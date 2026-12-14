@@ -251,6 +251,7 @@
             this.txt_texto.Name = "txt_texto";
             this.txt_texto.Size = new System.Drawing.Size(315, 20);
             this.txt_texto.TabIndex = 11;
+            this.txt_texto.TextChanged += new System.EventHandler(this.txt_texto_TextChanged);
             // 
             // btn_pesquisar
             // 
@@ -305,7 +306,6 @@
             this.MaximizeBox = false;
             this.Name = "f_livros";
             this.Text = "Livros";
-            this.Load += new System.EventHandler(this.f_livros_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgv_livros)).EndInit();
             this.contextMenuStrip1.ResumeLayout(false);
             this.ResumeLayout(false);

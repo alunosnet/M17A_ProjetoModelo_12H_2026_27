@@ -152,11 +152,22 @@ namespace M17A_ProjetoModelo_12H_2026_27.Livros
             livro.disponivel = f.ckb_disponivel.Checked;
             livro.estado=f.txt_estado.Text;
             livro.tipo = cmb_tipo.Text;
+            string erros = livro.validar();
+            if(erros!="")
+            {
+                MessageBox.Show(erros);
+                return;
+            }
             livro.atualizar();
             AtualizarGrid();
         }
 
         private void btn_pesquisar_Click(object sender, EventArgs e)
+        {
+            Pesquisar();
+        }
+
+        private void Pesquisar()
         {
             //pesquisar livro com base no campo indicado e o texto inserido
             if (cmb_campo.SelectedIndex == -1)
@@ -170,9 +181,9 @@ namespace M17A_ProjetoModelo_12H_2026_27.Livros
             dgv_livros.DataSource = new c_livros(bd).Pesquisar(campo, texto);
         }
 
-        private void f_livros_Load(object sender, EventArgs e)
+        private void txt_texto_TextChanged(object sender, EventArgs e)
         {
-
+            Pesquisar();
         }
     }
 }

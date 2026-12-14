@@ -56,6 +56,7 @@
       <DependentUpon>f_main.cs</DependentUpon>
     </Compile>
     <Compile Include="icrud.cs" />
+    <Compile Include="Impressora.cs" />
     <Compile Include="Livros\c_livros.cs" />
     <Compile Include="Livros\f_editar_livro.cs">
       <SubType>Form</SubType>
