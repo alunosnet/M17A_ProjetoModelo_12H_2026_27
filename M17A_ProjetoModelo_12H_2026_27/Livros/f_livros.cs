@@ -1,4 +1,5 @@
-﻿using System;
+﻿using M17A_ProjetoModelo_12T_2026_27;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -184,6 +185,18 @@ namespace M17A_ProjetoModelo_12H_2026_27.Livros
         private void txt_texto_TextChanged(object sender, EventArgs e)
         {
             Pesquisar();
+        }
+        //Função chamada por cada página a imprimir
+        private void printDocument1_PrintPage(object sender, System.Drawing.Printing.PrintPageEventArgs e)
+        {
+            Impressora imprime = new Impressora();
+            imprime.imprimeGrelha(printDocument1,e, dgv_livros);
+        }
+
+        private void btn_imprimir_Click(object sender, EventArgs e)
+        {
+            printDocument1.DefaultPageSettings.Landscape = true;
+            printPreviewDialog1.ShowDialog();
         }
     }
 }
