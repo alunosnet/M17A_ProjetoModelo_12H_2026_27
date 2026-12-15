@@ -18,3 +18,13 @@ Base de dados:
 		Tipo varchar(20),DataEntrada Date,Estado varchar(50),Disponivel bit)
 	Leitores(id<PK>,Nome,Email,DataNascimento,Estado)
 	Emprestimos(id<PK>,id_livro<FK>,id_leitor<FK>,data_emp,data_dev,Estado,Obs)
+
+15-12-2026
+-----------
+->criar tabela leitores (ver logbook para os campos) -> classe basedados na função criartabelas
+criar a classe c_leitor na pasta leitores
+esta classe implementa a interface icrud
+fazer a função adicionar
+criar o formulário f_leitor na pasta leitores
+definir a interface
+botão para adicionar
